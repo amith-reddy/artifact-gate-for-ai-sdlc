@@ -1,0 +1,13 @@
+{
+  "format": "json-compatible-yaml",
+  "required_fields": [
+    "gate",
+    "input_artifacts",
+    "quantitative_checks",
+    "rubric_checks",
+    "binary_checks",
+    "responsible_roles",
+    "decision"
+  ],
+  "rubric_scale": {"min": 1, "max": 5}
+}

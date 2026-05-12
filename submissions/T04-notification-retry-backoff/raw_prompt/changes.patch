@@ -1,0 +1,39 @@
+diff --git a/baseline_app/app/notifications.py b/baseline_app/app/notifications.py
+new file mode 100644
+index 0000000..a193d70
+--- /dev/null
++++ b/baseline_app/app/notifications.py
+@@ -0,0 +1,33 @@
++from dataclasses import dataclass
++from typing import Callable, Optional
++
++
++@dataclass(frozen=True)
++class NotificationAttempt:
++    attempt: int
++    delivered: bool
++    error: Optional[str] = None
++
++
++@dataclass(frozen=True)
++class NotificationResult:
++    delivered: bool
++    attempts: list[NotificationAttempt]
++
++
++def send_with_retry(
++    sender: Callable[[], None],
++    max_attempts: int = 3,
++    backoff_seconds: float = 0.1,
++) -> NotificationResult:
++    try:
++        sender()
++    except TimeoutError as exc:
++        return NotificationResult(
++            delivered=False,
++            attempts=[NotificationAttempt(attempt=1, delivered=False, error=str(exc))],
++        )
++    return NotificationResult(
++        delivered=True,
++        attempts=[NotificationAttempt(attempt=1, delivered=True)],
++    )

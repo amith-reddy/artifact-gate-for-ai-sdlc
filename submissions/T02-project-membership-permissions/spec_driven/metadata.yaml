@@ -1,0 +1,39 @@
+{
+  "artifacts": [
+    "idea_brief",
+    "prompt",
+    "requirements_spec",
+    "acceptance_criteria",
+    "code_patch",
+    "test_plan",
+    "test_report",
+    "pr_description"
+  ],
+  "review": {
+    "critical_comments": 0,
+    "risk_flags": [
+      "security",
+      "authorization",
+      "regression"
+    ],
+    "unresolved_comments": 1
+  },
+  "risk_areas": [
+    "security",
+    "authorization",
+    "regression"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": true,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T02-project-membership-permissions",
+  "title": "Add project membership permission checks",
+  "workflow": "spec_driven"
+}

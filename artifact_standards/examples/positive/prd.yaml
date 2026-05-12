@@ -1,0 +1,5 @@
+product_goal: Reduce support-agent ticket lookup time.
+target_users: Support agents and team leads.
+problem_statement: Agents cannot quickly find relevant tickets.
+success_metrics: Search p95 latency below 250 ms and zero regression failures.
+scope: Ticket search and filtering API behavior.

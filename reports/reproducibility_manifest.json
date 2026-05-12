@@ -1,0 +1,69 @@
+{
+  "command": "python3 -m evaluator.cli run --all --repetitions 5",
+  "dependency_versions": {
+    "coverage": "7.10.7",
+    "fastapi": "0.128.8",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.4",
+    "pytest": "8.4.2",
+    "pytest-cov": "6.3.0",
+    "pyyaml": "6.0.3",
+    "ruff": "0.15.12",
+    "uvicorn": "0.39.0"
+  },
+  "generated_at": "2026-05-12T01:54:07.799394Z",
+  "git_commit": "6dd8eb2df74291cea58640d617ebc761fac4f5d9",
+  "patch_hashes": {
+    "T01-ticket-search-filtering": {
+      "gate_contract": "4b58dcd603b22ff0ad1e22a0fdee3b71ef0bfdfd6cf030f03ea8e205ca14678f",
+      "raw_prompt": "4b58dcd603b22ff0ad1e22a0fdee3b71ef0bfdfd6cf030f03ea8e205ca14678f",
+      "spec_driven": "4b58dcd603b22ff0ad1e22a0fdee3b71ef0bfdfd6cf030f03ea8e205ca14678f"
+    },
+    "T02-project-membership-permissions": {
+      "gate_contract": "8758b28e1f847ef3084c23edb07d5844fedd880cbc019658c3ff10e2bd8ea78f",
+      "raw_prompt": "aef82c065aaf10481bdac6bf8a3f7adce1a2afdc36c928cfc06cd69198f08827",
+      "spec_driven": "8758b28e1f847ef3084c23edb07d5844fedd880cbc019658c3ff10e2bd8ea78f"
+    },
+    "T03-comment-creation-validation": {
+      "gate_contract": "3f76da700bd8f3bb45d5bf96b0be7d1157fea717acdae1371c4ffd38c43ec366",
+      "raw_prompt": "3f76da700bd8f3bb45d5bf96b0be7d1157fea717acdae1371c4ffd38c43ec366",
+      "spec_driven": "3f76da700bd8f3bb45d5bf96b0be7d1157fea717acdae1371c4ffd38c43ec366"
+    },
+    "T04-notification-retry-backoff": {
+      "gate_contract": "cd42177213d3665d7fec41389720a3c032cf32c8cbc652c86fea295ecd3b9103",
+      "raw_prompt": "cf9636598fb49361495fe1a2a4ea4fd403e78793f009fcd36448c0c305dd2e77",
+      "spec_driven": "82e02ba564d9d8c6a5f90134588fbc4cfc2bdbd19eda0d821d13b1fda4b5235b"
+    },
+    "T05-ticket-state-audit-log": {
+      "gate_contract": "d625249443632890b755688507b1f683354a754dd56bb3be281617acc9887a0f",
+      "raw_prompt": "62dbebca9577fcf65915a94b23161949d66e5897123d592e782afd97b789da75",
+      "spec_driven": "d625249443632890b755688507b1f683354a754dd56bb3be281617acc9887a0f"
+    },
+    "T06-prometheus-metrics": {
+      "gate_contract": "5ef137ad1efcbb2a64f4b12020c859112a9813df19e642cb6f24eba931b6d483",
+      "raw_prompt": "5e7bb23550cf46344eab5078cf15b5bbc8cce5a0210c0adf2848b3ca96b94d8b",
+      "spec_driven": "c5439b9444729332c0c8943cbd3126a559ca15bdfbe4a66ae44dd9a15ced3ce8"
+    },
+    "T07-pagination-sorting": {
+      "gate_contract": "3c91871ea4d7ae5c1c74cac4f71e4c4ca0f21def90f76035c4bb706983a86be3",
+      "raw_prompt": "4fb42be07d1d258169352a684394c729ea384244c042c9eaf1187c5e45eb23fd",
+      "spec_driven": "3c91871ea4d7ae5c1c74cac4f71e4c4ca0f21def90f76035c4bb706983a86be3"
+    },
+    "T08-release-readiness-migration": {
+      "gate_contract": "4aca67772b2d75b1fd9c789a9d562cdbf3b633093efebab6028cd84ad3844dc7",
+      "raw_prompt": "4aca67772b2d75b1fd9c789a9d562cdbf3b633093efebab6028cd84ad3844dc7",
+      "spec_driven": "4aca67772b2d75b1fd9c789a9d562cdbf3b633093efebab6028cd84ad3844dc7"
+    }
+  },
+  "python_version": "3.9.6",
+  "report_hashes": {
+    "claims_supported.md": "5dd8c90bb64573061e1f8684c5a4c9dd706d5a50c64d7bf1d88f546dc1c59a88",
+    "failure_modes.csv": "6d49b5222f08827fbf107ee422efba882ba6485069dec4c3e271651aa68b4e87",
+    "paper_summary.md": "670c393d227e116eb642cf366cad475a25790f74b4ebb13db69130c6d13544f9",
+    "patch_controls.csv": "b4e0e6d0dfc8248886940946ec13e3f09fe907bb12389d633d41acd1a79850e9",
+    "per_task_appendix.csv": "043d2094cc5f6ff42a8853b0551310d3936bf35ac166c16aa828fddb1fd034ca",
+    "results.json": "da68d7d16c79f4a888e8703058ae938527abb1fdaf91c5818761999b76268ab9",
+    "sample_report.md": "b6af2046712e94ada392c996edebceadfaff4fa745a5be55d96d00fabdd11df6",
+    "sensitivity_analysis.md": "04073dd92378e6b4c4be74648b595f0e35420bb121afc81bdcd55771f3aefc75"
+  }
+}

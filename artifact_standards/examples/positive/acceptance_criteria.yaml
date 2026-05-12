@@ -1,0 +1,4 @@
+feature: Ticket search and filtering.
+scenarios: Given tickets exist, when a status filter is applied, then only matching tickets are returned.
+positive_cases: Query, status, and assignee filters return expected matches.
+negative_cases: Unknown status and empty result cases are covered.

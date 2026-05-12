@@ -1,0 +1,15 @@
+workflow,gate,failures
+gate_contract,implementation_to_test,35
+raw_prompt,design_to_implementation,20
+raw_prompt,idea_to_requirements,25
+raw_prompt,implementation_to_test,35
+raw_prompt,observability_readiness,15
+raw_prompt,requirements_to_design,35
+raw_prompt,review_to_release,15
+raw_prompt,test_to_pr,30
+spec_driven,design_to_implementation,20
+spec_driven,implementation_to_test,35
+spec_driven,observability_readiness,15
+spec_driven,requirements_to_design,35
+spec_driven,review_to_release,15
+spec_driven,test_to_pr,30

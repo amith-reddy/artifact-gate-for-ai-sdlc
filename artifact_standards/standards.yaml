@@ -1,0 +1,53 @@
+artifacts:
+  prd:
+    standard: Product Requirements Document
+    description: Product context, user need, scope, and measurable outcome.
+    required_fields: [product_goal, target_users, problem_statement, success_metrics, scope]
+  requirements_spec:
+    standard: EARS
+    description: Event-driven requirements using Easy Approach to Requirements Syntax.
+    required_fields: [ears_requirements, glossary, non_functional_requirements, assumptions]
+  acceptance_criteria:
+    standard: Gherkin
+    description: Scenario-oriented acceptance criteria.
+    required_fields: [feature, scenarios, positive_cases, negative_cases]
+  traceability_map:
+    standard: Requirements Traceability Matrix
+    description: Mapping between requirements, design, tests, and risks.
+    required_fields: [requirements, design_links, test_links, risk_links]
+  design_doc:
+    standard: ADR and C4
+    description: Architecture decision and context/component design record.
+    required_fields: [context, decision, alternatives, consequences, components]
+  implementation_plan:
+    standard: Work Breakdown Structure
+    description: Ordered implementation tasks with ownership and dependencies.
+    required_fields: [work_items, dependencies, owner, rollback_notes]
+  verification_plan:
+    standard: IEEE 829 Test Plan
+    description: Test strategy, scope, environment, and coverage expectations.
+    required_fields: [test_scope, test_cases, environment, coverage_target]
+  verification_report:
+    standard: IEEE 829 Test Report
+    description: Executed test evidence and quality signal summary.
+    required_fields: [executed_tests, pass_fail_summary, coverage_result, defects]
+  pull_request:
+    standard: GitHub Pull Request Template
+    description: Reviewable change package with evidence links and risk notes.
+    required_fields: [summary, linked_requirements, test_evidence, risk_notes]
+  review_record:
+    standard: Peer Review Record
+    description: Reviewer comments, dispositions, and approval status.
+    required_fields: [reviewers, comments, resolutions, approval_status]
+  release_plan:
+    standard: Release and Rollback Plan
+    description: Deployment readiness, release notes, and rollback strategy.
+    required_fields: [release_summary, migration_steps, rollback_plan, risk_classification]
+  operability_evidence:
+    standard: SRE and OpenTelemetry Evidence
+    description: Metrics, alerts, runbook, and operational readiness evidence.
+    required_fields: [metrics, alerts, runbook, dashboards]
+  role_approvals:
+    standard: RACI Approval Matrix
+    description: Role ownership and approval evidence.
+    required_fields: [responsible, accountable, consulted, informed, approvals]

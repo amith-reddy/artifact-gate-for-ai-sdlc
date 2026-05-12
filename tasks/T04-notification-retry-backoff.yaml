@@ -1,0 +1,10 @@
+{
+  "id": "T04-notification-retry-backoff",
+  "title": "Add notification retry and backoff",
+  "summary": "Outbound notifications should retry transient failures with bounded backoff.",
+  "risk_areas": ["resilience", "operability"],
+  "expected_behavior": ["retry transient errors", "stop after max attempts", "record retry evidence"],
+  "workflows": ["raw_prompt", "spec_driven", "gate_contract"],
+  "relevant_gates": ["requirements_to_design", "design_to_implementation", "implementation_to_test", "observability_readiness"],
+  "metric_focus": ["resilience_design", "test_adequacy", "operational_readiness"]
+}

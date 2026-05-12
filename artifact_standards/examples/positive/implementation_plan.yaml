@@ -1,0 +1,4 @@
+work_items: Add repository filters, route parameters, tests, and docs.
+dependencies: Existing ticket repository and schemas.
+owner: Developer.
+rollback_notes: Revert route and repository patch if behavior regresses.

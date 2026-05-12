@@ -1,0 +1,24 @@
+{
+  "binary": {},
+  "quantitative": {
+    "acceptance_criteria": 1,
+    "ambiguity_count": 6,
+    "complexity": 8,
+    "coverage": 0.55,
+    "critical_lint_violations": 1,
+    "missing_required_evidence": 5,
+    "requirement_coverage": 0.35,
+    "traceability_coverage": 0.1,
+    "unresolved_critical_review_comments": 1
+  },
+  "rubric": {
+    "architectural_fit": 2,
+    "business_value_clarity": 2,
+    "edge_case_coverage": 1,
+    "maintainability": 2,
+    "operational_readiness": 1,
+    "requirement_clarity": 2,
+    "security_readiness": 1,
+    "test_adequacy": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "T08-release-readiness-migration",
+  "title": "Add release readiness for risky migration",
+  "summary": "A risky schema-like change should include release notes, rollback, and review evidence.",
+  "risk_areas": ["release", "migration", "governance"],
+  "expected_behavior": ["include migration implementation notes", "include rollback plan", "include review and release signoff"],
+  "workflows": ["raw_prompt", "spec_driven", "gate_contract"],
+  "relevant_gates": ["design_to_implementation", "test_to_pr", "review_to_release", "observability_readiness"],
+  "metric_focus": ["release_readiness", "role_approval_completeness", "missing_evidence_count"]
+}

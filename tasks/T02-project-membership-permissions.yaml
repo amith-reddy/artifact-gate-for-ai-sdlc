@@ -1,0 +1,10 @@
+{
+  "id": "T02-project-membership-permissions",
+  "title": "Add project membership permission checks",
+  "summary": "Ticket access should be restricted to users who belong to the project.",
+  "risk_areas": ["security", "authorization", "regression"],
+  "expected_behavior": ["reject non-members", "allow project members", "include negative authorization tests"],
+  "workflows": ["raw_prompt", "spec_driven", "gate_contract"],
+  "relevant_gates": ["idea_to_requirements", "requirements_to_design", "design_to_implementation", "implementation_to_test", "test_to_pr", "review_to_release"],
+  "metric_focus": ["security_readiness", "negative_cases", "role_approval_completeness"]
+}

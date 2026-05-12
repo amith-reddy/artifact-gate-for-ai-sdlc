@@ -1,0 +1,40 @@
+{
+  "binary": {
+    "architect_approval": true,
+    "change_risk_classification": true,
+    "human_design_approval": true,
+    "metrics_evidence": true,
+    "negative_cases": true,
+    "pr_links_evidence": true,
+    "reviewer_approval": true,
+    "risk_notes": true,
+    "rollback_strategy": true,
+    "runbook": true,
+    "security_review": true,
+    "stakeholder_approval": true,
+    "tests": true
+  },
+  "quantitative": {
+    "acceptance_criteria": 5,
+    "ambiguity_count": 0,
+    "complexity": 7,
+    "coverage": 0.88,
+    "critical_lint_violations": 0,
+    "missing_required_evidence": 0,
+    "patch_changed_lines": 140,
+    "requirement_coverage": 0.94,
+    "traceability_coverage": 0.95,
+    "unresolved_critical_review_comments": 0,
+    "unresolved_design_questions": 0
+  },
+  "rubric": {
+    "architectural_fit": 4,
+    "business_value_clarity": 4,
+    "edge_case_coverage": 4,
+    "maintainability": 4,
+    "operational_readiness": 4,
+    "requirement_clarity": 5,
+    "security_readiness": 4,
+    "test_adequacy": 4
+  }
+}

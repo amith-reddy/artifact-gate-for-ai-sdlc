@@ -1,0 +1,10 @@
+{
+  "gate": "idea_to_requirements",
+  "input_artifacts": ["idea_brief", "requirements_spec", "acceptance_criteria"],
+  "artifact_standard_checks": {"prd": {"score_min": 85}, "requirements_spec": {"score_min": 85}, "acceptance_criteria": {"score_min": 85}},
+  "quantitative_checks": {"ambiguity_count_max": 2, "acceptance_criteria_min": 3},
+  "rubric_checks": {"requirement_clarity_min": 4, "business_value_clarity_min": 3},
+  "binary_checks": {"stakeholder_approval_required": true, "unresolved_questions_allowed": false},
+  "responsible_roles": {"author": ["product_manager"], "approver": ["architect"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_idea"}
+}

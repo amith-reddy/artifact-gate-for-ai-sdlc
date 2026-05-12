@@ -1,0 +1,10 @@
+{
+  "gate": "review_to_release",
+  "input_artifacts": ["review_notes", "resolved_comment_log", "release_notes", "rollback_plan"],
+  "artifact_standard_checks": {"review_record": {"score_min": 85}, "release_plan": {"score_min": 85}},
+  "quantitative_checks": {"unresolved_critical_review_comments_max": 0},
+  "rubric_checks": {"maintainability_min": 3, "operational_readiness_min": 3},
+  "binary_checks": {"reviewer_approval_required": true, "change_risk_classification_required": true},
+  "responsible_roles": {"author": ["reviewer"], "approver": ["team_lead", "release_manager"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_review"}
+}

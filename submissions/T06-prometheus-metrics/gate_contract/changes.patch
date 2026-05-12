@@ -1,0 +1,56 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..54a3f7a 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -1,6 +1,7 @@
+ from typing import Annotated, Optional
+ 
+ from fastapi import Depends, FastAPI, HTTPException, status
++from fastapi.responses import PlainTextResponse
+ 
+ from baseline_app.app.repository import Repository, clone_seed_repository
+ from baseline_app.app.schemas import (
+@@ -15,6 +16,9 @@ from baseline_app.app.schemas import (
+ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+     app = FastAPI(title="Baseline Issue Tracker")
+     repo = repository or clone_seed_repository()
++    ticket_reads_total = 0
++    ticket_writes_total = 0
++
+ 
+     def get_repo() -> Repository:
+         return repo
+@@ -37,6 +41,8 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+     def list_project_tickets(project_id: str, store: Store) -> list:
+         if not store.project_exists(project_id):
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
++        nonlocal ticket_reads_total
++        ticket_reads_total += 1
+         return store.list_project_tickets(project_id)
+ 
+     @app.get("/tickets/{ticket_id}", response_model=TicketResponse)
+@@ -52,6 +58,8 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
+         if not store.user_exists(payload.created_by):
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
++        nonlocal ticket_writes_total
++        ticket_writes_total += 1
+         return store.create_ticket(
+             project_id=payload.project_id,
+             title=payload.title,
+@@ -70,6 +78,15 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
+         return ticket
+ 
++    @app.get("/metrics")
++    def metrics() -> PlainTextResponse:
++        return PlainTextResponse(
++            "# TYPE issue_tracker_ticket_reads_total counter\n"
++            f"issue_tracker_ticket_reads_total {ticket_reads_total}\n"
++            "# TYPE issue_tracker_ticket_writes_total counter\n"
++            f"issue_tracker_ticket_writes_total {ticket_writes_total}\n"
++        )
++
+     return app
+ 
+ 

@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    "prompt",
+    "code_patch"
+  ],
+  "review": {
+    "critical_comments": 1,
+    "risk_flags": [
+      "observability",
+      "operability"
+    ],
+    "unresolved_comments": 3
+  },
+  "risk_areas": [
+    "observability",
+    "operability"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": false,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T06-prometheus-metrics",
+  "title": "Add Prometheus-style metrics",
+  "workflow": "raw_prompt"
+}

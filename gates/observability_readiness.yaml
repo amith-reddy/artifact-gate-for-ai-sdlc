@@ -1,0 +1,10 @@
+{
+  "gate": "observability_readiness",
+  "input_artifacts": ["metrics_plan", "metrics_evidence", "alert_notes", "runbook_notes"],
+  "artifact_standard_checks": {"operability_evidence": {"score_min": 85}},
+  "quantitative_checks": {"missing_required_evidence_max": 0},
+  "rubric_checks": {"operational_readiness_min": 3},
+  "binary_checks": {"metrics_evidence_required": true, "runbook_required_for_risky_change": true},
+  "responsible_roles": {"author": ["observability_engineer"], "approver": ["sre", "release_manager"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_observability"}
+}

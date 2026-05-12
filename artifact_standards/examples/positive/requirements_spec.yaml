@@ -1,0 +1,4 @@
+ears_requirements: When a query is provided, the system shall return tickets whose title or body matches.
+glossary: ticket, query, status, assignee.
+non_functional_requirements: Existing API behavior shall remain backward compatible.
+assumptions: Existing ticket data model remains unchanged.

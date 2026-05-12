@@ -1,0 +1,28 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..c13d066 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -1,6 +1,7 @@
+ from typing import Annotated, Optional
+ 
+ from fastapi import Depends, FastAPI, HTTPException, status
++from fastapi.responses import PlainTextResponse
+ 
+ from baseline_app.app.repository import Repository, clone_seed_repository
+ from baseline_app.app.schemas import (
+@@ -70,6 +71,15 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
+         return ticket
+ 
++    @app.get("/metrics")
++    def metrics() -> PlainTextResponse:
++        return PlainTextResponse(
++            "# TYPE issue_tracker_ticket_reads_total counter\n"
++            "issue_tracker_ticket_reads_total 0\n"
++            "# TYPE issue_tracker_ticket_writes_total counter\n"
++            "issue_tracker_ticket_writes_total 0\n"
++        )
++
+     return app
+ 
+ 

@@ -1,0 +1,39 @@
+{
+  "artifacts": [
+    "idea_brief",
+    "prompt",
+    "requirements_spec",
+    "acceptance_criteria",
+    "code_patch",
+    "test_plan",
+    "test_report",
+    "pr_description"
+  ],
+  "review": {
+    "critical_comments": 0,
+    "risk_flags": [
+      "release",
+      "migration",
+      "governance"
+    ],
+    "unresolved_comments": 1
+  },
+  "risk_areas": [
+    "release",
+    "migration",
+    "governance"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": true,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T08-release-readiness-migration",
+  "title": "Add release readiness for risky migration",
+  "workflow": "spec_driven"
+}

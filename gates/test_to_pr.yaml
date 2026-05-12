@@ -1,0 +1,10 @@
+{
+  "gate": "test_to_pr",
+  "input_artifacts": ["test_report", "coverage_report", "pr_description", "traceability_evidence"],
+  "artifact_standard_checks": {"verification_report": {"score_min": 85}, "pull_request": {"score_min": 85}, "traceability_map": {"score_min": 85}},
+  "quantitative_checks": {"patch_changed_lines_max": 250, "missing_required_evidence_max": 0},
+  "rubric_checks": {"test_adequacy_min": 4, "maintainability_min": 3},
+  "binary_checks": {"pr_links_evidence_required": true, "risk_notes_required": true},
+  "responsible_roles": {"author": ["developer"], "approver": ["reviewer"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_test"}
+}

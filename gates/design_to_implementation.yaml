@@ -1,0 +1,10 @@
+{
+  "gate": "design_to_implementation",
+  "input_artifacts": ["design_doc", "task_plan", "gate_evidence", "role_approvals"],
+  "artifact_standard_checks": {"design_doc": {"score_min": 85}, "implementation_plan": {"score_min": 85}, "role_approvals": {"score_min": 85}},
+  "quantitative_checks": {"unresolved_design_questions_max": 0, "traceability_coverage_min": 0.85},
+  "rubric_checks": {"architectural_fit_min": 4, "maintainability_min": 3, "operational_readiness_min": 3},
+  "binary_checks": {"human_design_approval_required": true, "rollback_strategy_required_for_risky_change": true},
+  "responsible_roles": {"author": ["architect", "developer"], "approver": ["architect"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_design"}
+}

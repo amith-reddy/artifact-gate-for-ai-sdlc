@@ -1,0 +1,38 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..0f7a30e 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -1,6 +1,6 @@
+-from typing import Annotated, Optional
++from typing import Annotated, Literal, Optional
+ 
+-from fastapi import Depends, FastAPI, HTTPException, status
++from fastapi import Depends, FastAPI, HTTPException, Query, status
+ 
+ from baseline_app.app.repository import Repository, clone_seed_repository
+ from baseline_app.app.schemas import (
+@@ -34,10 +34,22 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+         return store.list_projects()
+ 
+     @app.get("/projects/{project_id}/tickets", response_model=list[TicketResponse])
+-    def list_project_tickets(project_id: str, store: Store) -> list:
++    def list_project_tickets(
++        project_id: str,
++        store: Store,
++        limit: int = Query(default=50, ge=1, le=100),
++        offset: int = Query(default=0, ge=0),
++        sort_by: Literal["title", "status"] = "title",
++        sort_dir: Literal["asc", "desc"] = "asc",
++    ) -> list:
+         if not store.project_exists(project_id):
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
+-        return store.list_project_tickets(project_id)
++        tickets = sorted(
++            store.list_project_tickets(project_id),
++            key=lambda ticket: getattr(ticket, sort_by),
++            reverse=sort_dir == "desc",
++        )
++        return tickets[offset : offset + limit]
+ 
+     @app.get("/tickets/{ticket_id}", response_model=TicketResponse)
+     def get_ticket(ticket_id: str, store: Store):

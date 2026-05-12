@@ -1,0 +1,30 @@
+{
+  "binary": {
+    "negative_cases": true,
+    "risk_notes": true,
+    "stakeholder_approval": true,
+    "tests": true
+  },
+  "quantitative": {
+    "acceptance_criteria": 4,
+    "ambiguity_count": 2,
+    "complexity": 9,
+    "coverage": 0.76,
+    "critical_lint_violations": 0,
+    "missing_required_evidence": 2,
+    "patch_changed_lines": 120,
+    "requirement_coverage": 0.82,
+    "traceability_coverage": 0.7,
+    "unresolved_critical_review_comments": 0
+  },
+  "rubric": {
+    "architectural_fit": 3,
+    "business_value_clarity": 3,
+    "edge_case_coverage": 3,
+    "maintainability": 3,
+    "operational_readiness": 2,
+    "requirement_clarity": 4,
+    "security_readiness": 3,
+    "test_adequacy": 3
+  }
+}

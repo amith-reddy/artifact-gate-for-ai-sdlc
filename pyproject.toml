@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools==58.0.4", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artifact-gate-eval"
+version = "1.0.0"
+description = "Sample FastAPI app and evaluator for artifact quality gate comparisons."
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi",
+  "httpx",
+  "pydantic",
+  "pyyaml",
+  "uvicorn",
+]
+
+[project.optional-dependencies]
+llm = [
+  "openai>=1.0,<2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["baseline_app/tests", "tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["baseline_app", "evaluator"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

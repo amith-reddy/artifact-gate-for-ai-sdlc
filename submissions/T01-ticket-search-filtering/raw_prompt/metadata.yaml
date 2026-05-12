@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    "prompt",
+    "code_patch"
+  ],
+  "review": {
+    "critical_comments": 1,
+    "risk_flags": [
+      "api_design",
+      "regression"
+    ],
+    "unresolved_comments": 3
+  },
+  "risk_areas": [
+    "api_design",
+    "regression"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": false,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T01-ticket-search-filtering",
+  "title": "Add ticket search and filtering",
+  "workflow": "raw_prompt"
+}

@@ -1,0 +1,19 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..13cdd4f 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -25,6 +25,14 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+     def health() -> dict[str, str]:
+         return {"status": "ok"}
+ 
++    @app.get("/release/readiness")
++    def release_readiness() -> dict[str, object]:
++        return {
++            "migration_id": "ticket-schema-v2",
++            "rollback_supported": True,
++            "required_signoffs": ["reviewer", "release_manager", "sre"],
++        }
++
+     @app.get("/users", response_model=list[UserResponse])
+     def list_users(store: Store) -> list:
+         return store.list_users()

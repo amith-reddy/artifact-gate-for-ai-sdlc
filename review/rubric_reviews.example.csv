@@ -1,0 +1,13 @@
+submission_id,rater_id,dimension,score
+anon-001,rater-a,requirements_traceability,5
+anon-001,rater-b,requirements_traceability,4
+anon-001,rater-a,test_evidence,4
+anon-001,rater-b,test_evidence,4
+anon-002,rater-a,requirements_traceability,3
+anon-002,rater-b,requirements_traceability,3
+anon-002,rater-a,test_evidence,2
+anon-002,rater-b,test_evidence,3
+anon-003,rater-a,release_readiness,5
+anon-003,rater-b,release_readiness,5
+anon-003,rater-a,review_burden,4
+anon-003,rater-b,review_burden,3

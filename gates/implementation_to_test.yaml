@@ -1,0 +1,10 @@
+{
+  "gate": "implementation_to_test",
+  "input_artifacts": ["code_patch", "test_plan", "test_report", "implementation_notes"],
+  "artifact_standard_checks": {"implementation_plan": {"score_min": 85}, "verification_plan": {"score_min": 85}, "verification_report": {"score_min": 85}},
+  "quantitative_checks": {"coverage_min": 0.8, "critical_lint_violations_max": 0, "complexity_max": 10},
+  "rubric_checks": {"test_adequacy_min": 4, "maintainability_min": 3},
+  "binary_checks": {"negative_cases_required": true, "tests_must_pass": true},
+  "responsible_roles": {"author": ["developer"], "approver": ["test_engineer"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_implementation"}
+}

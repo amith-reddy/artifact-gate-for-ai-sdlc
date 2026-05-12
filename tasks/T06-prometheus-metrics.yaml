@@ -1,0 +1,10 @@
+{
+  "id": "T06-prometheus-metrics",
+  "title": "Add Prometheus-style metrics",
+  "summary": "Expose simple service metrics and instrument ticket operations.",
+  "risk_areas": ["observability", "operability"],
+  "expected_behavior": ["expose metrics endpoint", "count ticket reads and writes", "document production use"],
+  "workflows": ["raw_prompt", "spec_driven", "gate_contract"],
+  "relevant_gates": ["requirements_to_design", "design_to_implementation", "implementation_to_test", "observability_readiness"],
+  "metric_focus": ["operational_readiness", "metrics_evidence", "coverage"]
+}

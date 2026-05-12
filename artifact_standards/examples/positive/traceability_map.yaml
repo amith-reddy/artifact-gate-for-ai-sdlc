@@ -1,0 +1,4 @@
+requirements: REQ-1, REQ-2.
+design_links: API handler and repository filtering design.
+test_links: test_search_by_query, test_filter_by_status.
+risk_links: Regression and performance risks.

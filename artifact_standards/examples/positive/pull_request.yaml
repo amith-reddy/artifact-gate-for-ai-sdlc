@@ -1,0 +1,4 @@
+summary: Adds ticket search and filtering.
+linked_requirements: REQ-1, REQ-2.
+test_evidence: Baseline tests and task oracle passed.
+risk_notes: Low-risk additive API query parameters.

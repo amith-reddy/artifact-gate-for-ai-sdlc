@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    "prompt",
+    "code_patch"
+  ],
+  "review": {
+    "critical_comments": 1,
+    "risk_flags": [
+      "validation",
+      "api_design"
+    ],
+    "unresolved_comments": 3
+  },
+  "risk_areas": [
+    "validation",
+    "api_design"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": false,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T03-comment-creation-validation",
+  "title": "Add ticket comment creation with validation",
+  "workflow": "raw_prompt"
+}

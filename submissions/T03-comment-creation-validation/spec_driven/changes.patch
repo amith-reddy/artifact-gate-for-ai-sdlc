@@ -1,0 +1,94 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..7b0e932 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -4,6 +4,8 @@ from fastapi import Depends, FastAPI, HTTPException, status
+ 
+ from baseline_app.app.repository import Repository, clone_seed_repository
+ from baseline_app.app.schemas import (
++    CommentCreate,
++    CommentResponse,
+     ProjectResponse,
+     TicketCreate,
+     TicketResponse,
+@@ -59,6 +61,18 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+             created_by=payload.created_by,
+         )
+ 
++    @app.post(
++        "/tickets/{ticket_id}/comments",
++        response_model=CommentResponse,
++        status_code=status.HTTP_201_CREATED,
++    )
++    def create_comment(ticket_id: str, payload: CommentCreate, store: Store):
++        if store.get_ticket(ticket_id) is None:
++            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket not found")
++        if not store.user_exists(payload.created_by):
++            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
++        return store.add_comment(ticket_id, payload.body, payload.created_by)
++
+     @app.patch("/tickets/{ticket_id}/status", response_model=TicketResponse)
+     def update_ticket_status(
+         ticket_id: str,
+diff --git a/baseline_app/app/repository.py b/baseline_app/app/repository.py
+index fd12bad..436ee8d 100644
+--- a/baseline_app/app/repository.py	
++++ b/baseline_app/app/repository.py
+@@ -1,7 +1,7 @@
+ from copy import deepcopy
+ from typing import Optional
+ 
+-from baseline_app.app.models import Membership, Project, Ticket, TicketStatus, User
++from baseline_app.app.models import Comment, Membership, Project, Ticket, TicketStatus, User
+ 
+ 
+ class Repository:
+@@ -52,6 +52,19 @@ class Repository:
+         self.tickets[ticket.id] = ticket
+         return ticket
+ 
++    def add_comment(self, ticket_id: str, body: str, created_by: str) -> Optional[Comment]:
++        ticket = self.tickets.get(ticket_id)
++        if ticket is None:
++            return None
++        comment = Comment(
++            id=f"comment-{len(ticket.comments) + 1}",
++            ticket_id=ticket_id,
++            body=body,
++            created_by=created_by,
++        )
++        ticket.comments.append(comment)
++        return comment
++
+     def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Optional[Ticket]:
+         ticket = self.tickets.get(ticket_id)
+         if ticket is None:
+diff --git a/baseline_app/app/schemas.py b/baseline_app/app/schemas.py
+index 3bb2822..1d70c3e 100644
+--- a/baseline_app/app/schemas.py	
++++ b/baseline_app/app/schemas.py
+@@ -1,3 +1,4 @@
++from datetime import datetime
+ from typing import Literal
+ 
+ from pydantic import BaseModel, Field
+@@ -27,6 +28,19 @@ class TicketStatusUpdate(BaseModel):
+     status: TicketStatus
+ 
+ 
++class CommentCreate(BaseModel):
++    body: str = Field(min_length=1)
++    created_by: str = Field(min_length=1)
++
++
++class CommentResponse(BaseModel):
++    id: str
++    ticket_id: str
++    body: str
++    created_by: str
++    created_at: datetime
++
++
+ class TicketResponse(BaseModel):
+     id: str
+     project_id: str

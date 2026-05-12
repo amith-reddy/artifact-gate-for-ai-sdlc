@@ -1,0 +1,39 @@
+# Python environments and packaging outputs
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# Python caches and test/coverage outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local generated runs
+submissions_llm/
+reports/llm_*/
+reports/openai_*/
+reports/*_smoke/
+
+# Local files
+.DS_Store
+.env
+.env.*
+*.log
+tmp/
+temp/
+
+# Local Codex worktrees
+.worktrees/

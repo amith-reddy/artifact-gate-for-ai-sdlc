@@ -1,0 +1,31 @@
+{
+  "artifacts": [
+    "prompt",
+    "code_patch"
+  ],
+  "review": {
+    "critical_comments": 1,
+    "risk_flags": [
+      "resilience",
+      "operability"
+    ],
+    "unresolved_comments": 3
+  },
+  "risk_areas": [
+    "resilience",
+    "operability"
+  ],
+  "roles": {
+    "architect": false,
+    "developer": true,
+    "observability_engineer": false,
+    "product_manager": false,
+    "release_manager": false,
+    "reviewer": false,
+    "security_engineer": false,
+    "test_engineer": false
+  },
+  "task_id": "T04-notification-retry-backoff",
+  "title": "Add notification retry and backoff",
+  "workflow": "raw_prompt"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "T03-comment-creation-validation",
+  "title": "Add ticket comment creation with validation",
+  "summary": "Users can add non-empty comments to tickets with author validation.",
+  "risk_areas": ["validation", "api_design"],
+  "expected_behavior": ["create comment", "reject empty body", "reject missing ticket or user"],
+  "workflows": ["raw_prompt", "spec_driven", "gate_contract"],
+  "relevant_gates": ["idea_to_requirements", "requirements_to_design", "implementation_to_test", "test_to_pr"],
+  "metric_focus": ["behavior_pass_rate", "edge_case_coverage", "coverage"]
+}

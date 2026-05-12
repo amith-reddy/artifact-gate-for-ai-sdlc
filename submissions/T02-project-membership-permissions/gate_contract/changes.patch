@@ -1,0 +1,44 @@
+diff --git a/baseline_app/app/main.py b/baseline_app/app/main.py
+index b4e40cb..f755282 100644
+--- a/baseline_app/app/main.py	
++++ b/baseline_app/app/main.py
+@@ -34,9 +34,21 @@ def create_app(repository: Optional[Repository] = None) -> FastAPI:
+         return store.list_projects()
+ 
+     @app.get("/projects/{project_id}/tickets", response_model=list[TicketResponse])
+-    def list_project_tickets(project_id: str, store: Store) -> list:
++    def list_project_tickets(
++        project_id: str,
++        store: Store,
++        user_id: Optional[str] = None,
++    ) -> list:
+         if not store.project_exists(project_id):
+             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
++        if user_id is not None:
++            if not store.user_exists(user_id):
++                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
++            if not store.is_project_member(project_id, user_id):
++                raise HTTPException(
++                    status_code=status.HTTP_403_FORBIDDEN,
++                    detail="Project membership required",
++                )
+         return store.list_project_tickets(project_id)
+ 
+     @app.get("/tickets/{ticket_id}", response_model=TicketResponse)
+diff --git a/baseline_app/app/repository.py b/baseline_app/app/repository.py
+index fd12bad..5f60d23 100644
+--- a/baseline_app/app/repository.py	
++++ b/baseline_app/app/repository.py
+@@ -29,6 +29,12 @@ class Repository:
+     def user_exists(self, user_id: str) -> bool:
+         return user_id in self.users
+ 
++    def is_project_member(self, project_id: str, user_id: str) -> bool:
++        return any(
++            membership.project_id == project_id and membership.user_id == user_id
++            for membership in self.memberships
++        )
++
+     def list_project_tickets(self, project_id: str) -> list[Ticket]:
+         return [ticket for ticket in self.tickets.values() if ticket.project_id == project_id]
+ 

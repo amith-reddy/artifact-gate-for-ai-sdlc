@@ -1,0 +1,4 @@
+release_summary: Release additive search/filter behavior.
+migration_steps: No data migration required.
+rollback_plan: Revert patch and redeploy previous version.
+risk_classification: Low.

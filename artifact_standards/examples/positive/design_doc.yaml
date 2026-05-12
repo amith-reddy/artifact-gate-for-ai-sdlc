@@ -1,0 +1,5 @@
+context: Ticket listing endpoint needs search and filter behavior.
+decision: Add query parameters and repository-level filtering.
+alternatives: Separate search endpoint; external search index.
+consequences: Simple implementation with limited full-text capabilities.
+components: FastAPI route, repository filter method, response schema.

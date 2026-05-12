@@ -1,0 +1,4 @@
+test_scope: Search, filtering, no-result, and regression behavior.
+test_cases: Unit and task-oracle tests for each accepted filter.
+environment: Local pytest against patched baseline app.
+coverage_target: At least 80 percent.

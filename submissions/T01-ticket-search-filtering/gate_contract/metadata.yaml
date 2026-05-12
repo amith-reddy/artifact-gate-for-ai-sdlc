@@ -1,0 +1,49 @@
+{
+  "artifacts": [
+    "idea_brief",
+    "requirements_spec",
+    "acceptance_criteria",
+    "traceability_map",
+    "design_doc",
+    "task_plan",
+    "gate_evidence",
+    "role_approvals",
+    "code_patch",
+    "test_plan",
+    "test_report",
+    "implementation_notes",
+    "coverage_report",
+    "pr_description",
+    "traceability_evidence",
+    "review_notes",
+    "resolved_comment_log",
+    "release_notes",
+    "rollback_plan",
+    "metrics_plan",
+    "metrics_evidence",
+    "alert_notes",
+    "runbook_notes"
+  ],
+  "review": {
+    "critical_comments": 0,
+    "risk_flags": [],
+    "unresolved_comments": 0
+  },
+  "risk_areas": [
+    "api_design",
+    "regression"
+  ],
+  "roles": {
+    "architect": true,
+    "developer": true,
+    "observability_engineer": true,
+    "product_manager": true,
+    "release_manager": true,
+    "reviewer": true,
+    "security_engineer": false,
+    "test_engineer": true
+  },
+  "task_id": "T01-ticket-search-filtering",
+  "title": "Add ticket search and filtering",
+  "workflow": "gate_contract"
+}

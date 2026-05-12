@@ -1,0 +1,14 @@
+{
+  "gate": "requirements_to_design",
+  "input_artifacts": ["requirements_spec", "acceptance_criteria", "traceability_map", "design_doc"],
+  "artifact_standard_checks": {"requirements_spec": {"score_min": 85}, "acceptance_criteria": {"score_min": 85}, "traceability_map": {"score_min": 85}, "design_doc": {"score_min": 85}},
+  "quantitative_checks": {"requirement_coverage_min": 0.85, "traceability_coverage_min": 0.85},
+  "rubric_checks": {
+    "requirement_clarity_min": 4,
+    "edge_case_coverage_min": 3,
+    "architectural_fit_min": 4
+  },
+  "binary_checks": {"architect_approval_required": true, "security_review_required_for_security_risk": true},
+  "responsible_roles": {"author": ["product_manager", "architect"], "approver": ["architect", "security_engineer"]},
+  "decision": {"pass": "advance", "warn": "require_human_review", "fail": "return_to_requirements"}
+}
